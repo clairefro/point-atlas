@@ -1,4 +1,4 @@
-/*
+/*!
 Point-location descriptions adapted from PUNCTUM, commit 890919097b8db3741b14fa4ae0a5167f8ea7469b:
 https://github.com/chiuta/PUNCTUM/tree/890919097b8db3741b14fa4ae0a5167f8ea7469b/src/data
 English translations from https://github.com/chiuta/PUNCTUM/tree/890919097b8db3741b14fa4ae0a5167f8ea7469b/src/i18n/en.json
@@ -27,7 +27,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
 
-window.POINT_LOCATIONS = Object.freeze({
+export const POINT_LOCATIONS = Object.freeze({
   "LU1": {
     "description": "In the first intercostal space, 6 cun lateral to the anterior midline, about 1 cun below LU2.",
     "status": "v"

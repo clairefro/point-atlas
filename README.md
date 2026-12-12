@@ -1,31 +1,45 @@
 # Acupoint Atlas
 
-Open `index.html` in a browser to use the standalone atlas. The page loads
-Three.js and OrbitControls from CDNs, so it requires an internet connection.
+Open `index.html` in a browser to use the standalone atlas. Its browser bundle
+includes Three.js, so it works without an internet connection.
 
-## Embed
+## npm
 
-Load the dependencies in order, then mount the widget in an empty HTML element:
+After the package is published, install it with `npm install tsubo-atlas` and
+import it from a JavaScript or TypeScript application:
+
+```js
+import { mount } from 'tsubo-atlas';
+
+const atlas = mount(document.getElementById('atlas'), {
+  points: 'LI4 ST36'
+});
+
+// When the host removes the widget:
+atlas.destroy();
+```
+
+The package includes its own styles inside the widget's shadow root; no CSS
+import is needed. It depends on Three.js 0.128.0. The entry point is an ES
+module intended for browser applications and bundlers.
+
+## Browser script
+
+For use without a bundler, copy `dist/tsubo-atlas.browser.js` from the package
+and load it before mounting:
 
 ```html
 <div id="atlas"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="point-locations.js"></script>
-<script src="tsubo-atlas.js"></script>
+<script src="tsubo-atlas.browser.js"></script>
 <script>
   const atlas = TsuboAtlas.mount(document.getElementById('atlas'), {
     points: 'LI4 ST36'
   });
-
-  // When the host removes the widget:
-  // atlas.destroy();
 </script>
 ```
 
-Set the local script URLs to wherever you host the two files. `points` is
-optional; omit it to use the standalone example, or pass an empty string for
-an empty input. Each mount has its own input, controls, and rendering state.
+In either form, `points` is optional; omit it to use the standalone example,
+or pass an empty string for an empty input. Each mount has its own state.
 Call `destroy()` before removing a widget; it releases its rendering resources
 and clears its contents. The same container can then be mounted again. The
 widget uses a shadow root and cannot mount in a container with an existing
@@ -45,3 +59,11 @@ Markdown processor or Obsidian plugin.
 Locations are for study and reference, not medical guidance. Model positions
 are approximate; some descriptions are marked as unverified by their source.
 See `point-locations.js` for attribution and the source license.
+
+## Development
+
+Run `npm install`, `npm test`, and `npm run build`. Rebuild after changing the
+widget or point data to update the checked-in browser bundle. `npm pack` also
+builds the bundle and produces a package that can be installed locally for
+testing. The project is MIT licensed; the separate PUNCTUM attribution and MIT
+license still apply to its data.

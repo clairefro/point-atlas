@@ -1,0 +1,33 @@
+{
+  "name": "tsubo-atlas",
+  "version": "0.1.0",
+  "description": "An embeddable 3D acupoint atlas",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./tsubo-atlas.d.ts",
+      "import": "./tsubo-atlas.js"
+    }
+  },
+  "types": "./tsubo-atlas.d.ts",
+  "files": [
+    "tsubo-atlas.js",
+    "tsubo-atlas.d.ts",
+    "point-locations.js",
+    "dist/tsubo-atlas.browser.js"
+  ],
+  "scripts": {
+    "build": "esbuild tsubo-atlas.js --bundle --format=iife --global-name=TsuboAtlas --minify --legal-comments=inline --outfile=dist/tsubo-atlas.browser.js",
+    "prepack": "npm run build",
+    "test": "node --test test/package.test.js && npm run test:types",
+    "test:types": "tsc --noEmit --strict --module NodeNext --target ES2020 test/types.ts"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "three": "0.128.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^7.0.2"
+  }
+}

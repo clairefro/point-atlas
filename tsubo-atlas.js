@@ -1,5 +1,31 @@
-"use strict";
-(function(global){
+import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { POINT_LOCATIONS } from './point-locations.js';
+
+/*!
+Three.js - The MIT License
+
+Copyright © 2010-2021 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+*/
+
 const roots=new WeakMap(), active=new WeakSet();
 const template=`<style>
 /* Layout: narrow notebook column on the left, full-height 3D stage on the right; stacked on phones */
@@ -621,7 +647,7 @@ for(const s of [1,-1]){
 }
 body.updateMatrixWorld(true);
 
-controls=new THREE.OrbitControls(camera,renderer.domElement);
+controls=new OrbitControls(camera,renderer.domElement);
 controls.screenSpacePanning=true; controls.minDistance=25; controls.maxDistance=800;
 const homeDist=()=>{const a=camera.aspect, t=Math.tan(camera.fov*D/2); return Math.max(100/t, 52/(t*a));};
 function view(az){ controls.target.set(0,88,0); const d=homeDist(); camera.position.set(Math.sin(az*D)*d,88,Math.cos(az*D)*d); controls.update(); dirty=true; }
@@ -766,12 +792,10 @@ return dispose;
 }
 }
 
-function mount(container,options={}){
+export function mount(container,options={}){
   if(!(container instanceof HTMLElement)) throw new TypeError('Expected an HTML element as the widget container.');
   if(options.points!==undefined&&typeof options.points!=='string') throw new TypeError('points must be a string.');
   if(active.has(container)) throw new Error('A widget is already mounted in this container.');
-  if(!global.THREE||!global.THREE.OrbitControls) throw new Error('Three.js and OrbitControls must be loaded before mounting.');
-  if(!global.POINT_LOCATIONS) throw new Error('Point location data must be loaded before mounting.');
   let root=roots.get(container);
   if(!root){
     if(container.shadowRoot) throw new Error('The widget container already has a shadow root.');
@@ -799,5 +823,3 @@ function mount(container,options={}){
     active.delete(container);
   }};
 }
-global.TsuboAtlas=Object.freeze({mount});
-})(window);
